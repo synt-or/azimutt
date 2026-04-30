@@ -1,6 +1,6 @@
 services:
   database:
-    image: postgres
+    image: postgres:16
     restart: always
     container_name: azimutt-db
     volumes:
