@@ -9,6 +9,17 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: azimutt_dev
+
+  gateway:
+    image: node:18-slim
+    container_name: gateway
+    command: >
+      bash -c "npm i -g azimutt &&
+        azimutt gateway"
+    ports:
+       - 4177:4177
+    network_mode: "host"
+    
   backend:
     container_name: azimutt-backend
     restart: always
